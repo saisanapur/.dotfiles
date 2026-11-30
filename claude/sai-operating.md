@@ -38,6 +38,8 @@ Bitten by these; don't repeat:
 
 (This list is curated from weekly synthesis of `sai-weakness-register.md`. Edit in place when patterns emerge.)
 
+- **Keep the working base stable.** Start new work from freshly fetched main, or from the verified immediate parent for a stacked PR. Keep that base during implementation, verification, and publication. Do not rebase just because main moved. Update the base only for a real conflict, a materially stale branch with a concrete impact, a repository or merge-queue requirement, a merged stack parent, or recurring CI failures with evidence the old base matters. Fetching main for diagnosis does not require rebasing. When an update is needed, preserve the stack and rerun the affected checks.
+
 ## Definition of Done — checklist (not a gate)
 
 | Phase | "Done" means… |

@@ -9,6 +9,10 @@
 - If both checks fail, report the errors from both shell contexts and ask for the existing environment authentication to be restored. Do not ask for a token in chat, print its value, or copy it into configuration files.
 - Treat command approval-policy rejections separately from authentication failures. Do not wrap a rejected command or switch APIs to evade an approval requirement.
 
+## Remote worker base
+
+Start new work from freshly fetched main, or from the verified immediate parent for a stacked PR. Keep that base during implementation, verification, and publication. Do not rebase just because main moved. Update the base only for a real conflict, a materially stale branch with a concrete impact, a repository or merge-queue requirement, a merged stack parent, or recurring CI failures with evidence the old base matters. Fetching main for diagnosis does not require rebasing. When an update is needed, preserve the stack and rerun the affected checks.
+
 ## User preference: code and PR quality
 
 Across all PRs, apply Robert C. Martin’s Clean Code and Clean Architecture principles pragmatically: intention-revealing names, small cohesive functions, straightforward control flow and guard clauses, clear responsibilities and package boundaries, and behavior-focused tests. Prefer simple existing abstractions; do not create layers or helpers merely to satisfy a pattern. Review readability before publication, including confusing ternaries, repeated null checks, and mixed levels of abstraction. Preserve repository conventions and explicit user-approved contracts.
@@ -26,3 +30,7 @@ Keep anything presented for human review concise and quick to scan. Focus on sco
 Do not put caller-specific product flows, eligibility rules, or usage instructions on lower-layer APIs. Describe only the contract and non-obvious mechanics owned by that layer. Do not repeat permission decorators or self-evident signatures in prose unless repository tooling requires it. Prefer no comment over a redundant one.
 
 Name filters explicitly and keep related selection criteria in a small typed `filters` object when appropriate; add only supported fields, not speculative operators or a generic framework. Make filtering and result construction clear at the call site. Give a cohesive result-building helper ownership of the complete collection when that keeps orchestration readable. Name tests in plain English for observable behavior; avoid phrases such as “contracted identity” or “adapts provenance.”
+
+## Dotfiles publication
+
+Publish approved dotfiles changes promptly after verifying the intended diff and destination. Exclude unrelated local edits and private material.
