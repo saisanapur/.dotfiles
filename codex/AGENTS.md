@@ -15,7 +15,7 @@ Start new work from freshly fetched main, or from the verified immediate parent 
 
 ## Worker reasoning effort
 
-Use Low reasoning for simple, well-scoped tasks and Medium for ordinary implementation or review. Use High only when complexity or observed quality problems justify it; use Max only by explicit request. Choose the effort explicitly at dispatch; do not inherit a higher launcher default or restart productive work solely to lower effort.
+Default to Medium reasoning. Use High for more complex or ambiguous tasks, Low for straightforward mechanical work, and Max only by explicit request. Choose the effort explicitly at dispatch; do not inherit a launcher default or restart productive work solely to change it.
 
 ## User preference: code and PR quality
 

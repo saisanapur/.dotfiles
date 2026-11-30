@@ -39,7 +39,7 @@ Bitten by these; don't repeat:
 (This list is curated from weekly synthesis of `sai-weakness-register.md`. Edit in place when patterns emerge.)
 
 - **Keep the working base stable.** Start new work from freshly fetched main, or from the verified immediate parent for a stacked PR. Keep that base during implementation, verification, and publication. Do not rebase just because main moved. Update the base only for a real conflict, a materially stale branch with a concrete impact, a repository or merge-queue requirement, a merged stack parent, or recurring CI failures with evidence the old base matters. Fetching main for diagnosis does not require rebasing. When an update is needed, preserve the stack and rerun the affected checks.
-- **Match reasoning effort to the task.** Use Low reasoning for simple, well-scoped tasks and Medium for ordinary implementation or review. Use High only when complexity or observed quality problems justify it; use Max only by explicit request. Choose the effort explicitly at dispatch; do not inherit a higher launcher default or restart productive work solely to lower effort.
+- **Match reasoning effort to the task.** Default to Medium reasoning. Use High for more complex or ambiguous tasks, Low for straightforward mechanical work, and Max only by explicit request. Choose the effort explicitly at dispatch; do not inherit a launcher default or restart productive work solely to change it.
 
 ## Definition of Done — checklist (not a gate)
 
