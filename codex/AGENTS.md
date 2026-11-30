@@ -13,6 +13,10 @@
 
 Start new work from freshly fetched main, or from the verified immediate parent for a stacked PR. Keep that base during implementation, verification, and publication. Do not rebase just because main moved. Update the base only for a real conflict, a materially stale branch with a concrete impact, a repository or merge-queue requirement, a merged stack parent, or recurring CI failures with evidence the old base matters. Fetching main for diagnosis does not require rebasing. When an update is needed, preserve the stack and rerun the affected checks.
 
+## Worker reasoning effort
+
+Use Low reasoning for simple, well-scoped tasks and Medium for ordinary implementation or review. Use High only when complexity or observed quality problems justify it; use Max only by explicit request. Choose the effort explicitly at dispatch; do not inherit a higher launcher default or restart productive work solely to lower effort.
+
 ## User preference: code and PR quality
 
 Across all PRs, apply Robert C. Martin’s Clean Code and Clean Architecture principles pragmatically: intention-revealing names, small cohesive functions, straightforward control flow and guard clauses, clear responsibilities and package boundaries, and behavior-focused tests. Prefer simple existing abstractions; do not create layers or helpers merely to satisfy a pattern. Review readability before publication, including confusing ternaries, repeated null checks, and mixed levels of abstraction. Preserve repository conventions and explicit user-approved contracts.
