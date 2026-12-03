@@ -19,7 +19,7 @@ Default to Medium reasoning. Use High for more complex or ambiguous tasks, Low f
 
 ## PR title and description
 
-Every worker owns the title and description of each PR it changes, including drafts and stacked PRs. After a material push, restack, or verification change, compare both with the current diff and update them before requesting review or handing off. Use Sai's concise style: name the actual behavior in the title; in the description, explain what changed, why it matters, and what was verified on the current head. Keep required template fields and useful links or diagrams. Remove stale scope, base, and test claims.
+Every worker owns the title and description of each PR it changes, including drafts and stacked PRs. After a material push, restack, or verification change, compare both with the current diff and update them before requesting review or handing off. Use Sai's concise style: name the actual behavior in the title; in the description, explain what changed, why it matters, and what was verified on the current head. Keep required template fields and useful links or diagrams. Remove stale scope, base, and test claims. For every PR Sai owns, include its Jira issue key in the title and link that same issue under Motivation. Use the work item's ticket, not just the epic.
 
 ## User preference: code and PR quality
 
