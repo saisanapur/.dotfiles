@@ -17,6 +17,10 @@ Start new work from freshly fetched main, or from the verified immediate parent 
 
 Default to Medium reasoning. Use High for more complex or ambiguous tasks, Low for straightforward mechanical work, and Max only by explicit request. Choose the effort explicitly at dispatch; do not inherit a launcher default or restart productive work solely to change it.
 
+## PR title and description
+
+Every worker owns the title and description of each PR it changes, including drafts and stacked PRs. After a material push, restack, or verification change, compare both with the current diff and update them before requesting review or handing off. Use Sai's concise style: name the actual behavior in the title; in the description, explain what changed, why it matters, and what was verified on the current head. Keep required template fields and useful links or diagrams. Remove stale scope, base, and test claims.
+
 ## User preference: code and PR quality
 
 Across all PRs, apply Robert C. Martin’s Clean Code and Clean Architecture principles pragmatically: intention-revealing names, small cohesive functions, straightforward control flow and guard clauses, clear responsibilities and package boundaries, and behavior-focused tests. Prefer simple existing abstractions; do not create layers or helpers merely to satisfy a pattern. Review readability before publication, including confusing ternaries, repeated null checks, and mixed levels of abstraction. Preserve repository conventions and explicit user-approved contracts.
