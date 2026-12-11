@@ -5,7 +5,7 @@ description: Use when the user is starting a non-trivial feature, bug fix, or re
 
 # sai-pr-creation
 
-Opinionated ship-a-feature loop. The workspace's [`commit-and-pr`](../../../../../workspaces/obsidian/.agents/skills/commit-and-pr/SKILL.md) covers *mechanics* (rebase, draft-only, template sections, security labels) and [`superpowers:finishing-a-development-branch`](~/.claude/plugins/cache/claude-plugins-official/superpowers) covers *what-next-options*. This skill layers **discipline gates** around them: spec before code, tests before implementation, consensus on error handling / rollout / observability before merge, and a description style that respects the reader.
+Opinionated ship-a-feature loop. The workspace's [`commit-and-pr`](../../../../../workspaces/obsidian/.agents/skills/commit-and-pr/SKILL.md) covers *mechanics* (rebase, initial draft creation, template sections, security labels) and [`superpowers:finishing-a-development-branch`](~/.claude/plugins/cache/claude-plugins-official/superpowers) covers *what-next-options*. This skill layers **discipline gates** around them: spec before code, tests before implementation, consensus on error handling / rollout / observability before merge, and a description style that respects the reader.
 
 Do **not** restate what `commit-and-pr` already covers. Invoke it — don't inline it.
 
@@ -29,7 +29,7 @@ Do **not** restate what `commit-and-pr` already covers. Invoke it — don't inli
 
 Before the first keystroke of code, internalize these — this skill's rules sit *on top* of them and must not contradict them:
 
-1. **[`commit-and-pr`](../../../../../workspaces/obsidian/.agents/skills/commit-and-pr/SKILL.md)** — branch workflow, draft-only, template sections, security labels.
+1. **[`commit-and-pr`](../../../../../workspaces/obsidian/.agents/skills/commit-and-pr/SKILL.md)** — branch workflow, initial draft creation, template sections, security labels.
 2. **Repo rules** — `AGENTS.md` / `CLAUDE.md`: no `any`, no `as` (except `as const`), no `!`, never call `tsc` directly, lint + format before diff.
 3. **[`sai-senior-review`](../sai-senior-review/SKILL.md)** — the architectural / reliability / observability bar the eventual review will hold this PR to. Build toward it from the start.
 4. **`superpowers:finishing-a-development-branch`** and **`superpowers:requesting-code-review`** — end-of-branch structured options and pre-merge subagent review.
@@ -281,7 +281,7 @@ This applies to lint specifically — type check / tests OOMing is a different s
 
 ### Phase 6: PR creation — augmented description style
 
-Let [`commit-and-pr`](../../../../../workspaces/obsidian/.agents/skills/commit-and-pr/SKILL.md) handle the mechanics (draft flag, template sections, security label, rebase). **Override only the writing style of two sections:**
+Let [`commit-and-pr`](../../../../../workspaces/obsidian/.agents/skills/commit-and-pr/SKILL.md) handle the mechanics (initial draft state, template sections, security label, rebase). Preserve the current readiness of an existing PR; only change it on a fresh, explicit instruction for that PR. **Override only the writing style of two sections:**
 
 **Changes section — stricter style.**
 - One or two sentences. High-level only.
