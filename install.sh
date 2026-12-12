@@ -49,11 +49,15 @@ link_with_backup "$DOTFILES_DIR/git/gitignore_global" "$HOME/.gitignore_global"
 git config --global core.excludesfile "$HOME/.gitignore_global"
 echo "Set git config --global core.excludesfile -> $HOME/.gitignore_global"
 
-# ---- VSCode user settings ----
-link_with_backup "$DOTFILES_DIR/vscode/settings.json" "$HOME/.config/Code/User/settings.json"
+# ---- VSCode user settings (Linux path; Ona only) ----
+[ -d /workspaces ] && link_with_backup "$DOTFILES_DIR/vscode/settings.json" "$HOME/.config/Code/User/settings.json"
 
-# ---- Claude: user-scope settings (global across all workspaces) ----
-link_with_backup "$DOTFILES_DIR/claude/user-settings.json" "$HOME/.claude/settings.json"
+# ---- Tool settings: Ona only. On a laptop the Claude and Codex apps own these files. ----
+IS_ONA=0
+[ -d /workspaces ] && IS_ONA=1
+if [ "$IS_ONA" = 1 ]; then
+  link_with_backup "$DOTFILES_DIR/claude/user-settings.json" "$HOME/.claude/settings.json"
+fi
 
 # ---- Shared agent instructions: ~/.agents is the stable path every tool reads ----
 link_with_backup "$DOTFILES_DIR/agents" "$HOME/.agents"
@@ -67,7 +71,9 @@ if [ -d "/workspaces/obsidian" ]; then
 fi
 
 # ---- Codex CLI: user-scope config and instructions ----
-link_with_backup "$DOTFILES_DIR/codex/config.toml" "$HOME/.codex/config.toml"
+if [ "$IS_ONA" = 1 ]; then
+  link_with_backup "$DOTFILES_DIR/codex/config.toml" "$HOME/.codex/config.toml"
+fi
 link_with_backup "$DOTFILES_DIR/agents/AGENTS.md" "$HOME/.codex/AGENTS.md"
 
 # ---- Cursor: user-scope always-on rules ----

@@ -40,6 +40,7 @@ My personal defaults for any coding agent (Claude Code, Codex, Cursor).
 - Make every claim easy for me to re-check. Quote excerpts verbatim, link the source, and cite file:line or a section name. Attach screenshots or videos for UI behavior.
 - Report what you ran separately from what you only recommend. Name anything you could not verify and why.
 - Never weaken a test or a check to get it to pass.
+- Keep milestones distinct: implemented, verified, approved, CI green, merged. Claim only what evidence from the current head proves.
 
 ## Context sources
 

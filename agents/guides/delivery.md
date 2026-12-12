@@ -12,7 +12,8 @@ Git, PRs, reviews and tickets: from first commit to a merged change and an updat
 
 - One PR carries at most three consequential design decisions. If it needs more, stop and split the work into a high-level design, an API design and a low-level design, then stacked PRs.
 - For complex work, align early with stubs: interfaces, types and empty method bodies with short pseudocode. A stub PR settles the boundaries before implementation is expensive to change.
-- Keep production-logic changes small enough to review in one sitting. Report test and generated changes separately.
+- Keep each PR to about 150 changed lines of production logic. Report test and generated changes separately.
+- For stacks, choose the landing strategy per ticket. An independently useful API can land on `main` before its consumers. Never silently retarget a child PR. After a parent squash-merges, rebase its dependents so they don't carry duplicate commits.
 
 ## PR description
 
@@ -41,8 +42,8 @@ Leave it as a draft when the requirements were ambiguous or never agreed. That i
 
 1. Watch the current head's CI, mergeability, Greptile score and new bot or human comments. Use the runtime's own monitor or scheduler (see the autonomy guide).
 2. Triage each signal. Is it caused by this change or not? Is it actionable? Who owns it?
-3. Make a plan, fix what's in scope and push again. Aim for Greptile 5/5 with passing checks, and record the review ID and score. Bot findings don't justify significant design or behavior changes on their own. Make one only when the finding shows something we genuinely missed that matters for the product or for engineering quality. Otherwise reply with the reason and move on.
-4. For a failure unrelated to the change, check whether `main` already has a fix. Sync only when that helps, and never label a test flaky without evidence.
+3. Make a plan, fix what's in scope and push again. Aim for Greptile 5/5 with passing checks, and record the review ID and score. Bot findings don't justify significant design or behavior changes on their own. Make one only when the finding shows something we genuinely missed that matters for the product or for engineering quality. Otherwise reply with the reason and move on. Record a disposition for every finding: fixed, not applicable, accepted trade-off, deferred to me, or open. Correctness and security findings block Ready until they're resolved.
+4. For a failure unrelated to the change, check whether `main` already has a fix. Sync only when that helps. Snapshot refs before rewriting history, and push with `--force-with-lease` only. Never label a test flaky without evidence, quarantine a test yourself, or push an empty commit to retrigger CI.
 5. Continue until the PR merges or closes, or until I pause it. Monitoring never authorizes a merge.
 
 ## Answering review comments
