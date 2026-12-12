@@ -44,6 +44,12 @@ My personal defaults for any coding agent (Claude Code, Codex, Cursor).
 
 ## Context sources
 
+Use shared skills before writing your own, from the widest scope down:
+
+1. **Company (`epd-skills` plugin):** Vanta-wide processes such as Jira hygiene, epic and feature health, cycle planning and launch announcements. Use them whenever a task matches.
+2. **Team (Access Management KB):** see below.
+3. **Personal (`~/.agents/skills/`):** only for gaps neither of the above covers.
+
 - **Access Management KB:** team process, runbooks, shared skills and durable decisions. It lives at `/workspaces/access-mgmt-knowledge-base` on Ona and beside the current repo on a laptop. Run `dotfiles-sync` before relying on it.
 - **Shareable artifacts:** use them for plans, designs and research meant for others. Use a Claude artifact or a Google Doc, and keep the markdown source in the repo's `.ai-dev/` or the KB.
 - **These dotfiles:** personal defaults only. Durable team knowledge belongs in the KB.

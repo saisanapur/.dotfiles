@@ -12,7 +12,7 @@ Git, PRs, reviews and tickets: from first commit to a merged change and an updat
 
 - One PR carries at most three consequential design decisions. If it needs more, stop and split the work into a high-level design, an API design and a low-level design, then stacked PRs.
 - For complex work, align early with stubs: interfaces, types and empty method bodies with short pseudocode. A stub PR settles the boundaries before implementation is expensive to change.
-- Keep each PR to about 150 changed lines of production logic. Report test and generated changes separately.
+- Size a PR by its decisions and complexity, not its line count: one cohesive behavior a reviewer can judge in one sitting. Report test and generated changes separately.
 - For stacks, choose the landing strategy per ticket. An independently useful API can land on `main` before its consumers. Never silently retarget a child PR. After a parent squash-merges, rebase its dependents so they don't carry duplicate commits.
 
 ## PR description
@@ -55,6 +55,10 @@ Leave it as a draft when the requirements were ambiguous or never agreed. That i
 
 ## Tickets
 
-- Keep Jira truthful as you work. Move tickets to their real status, create missing tickets for discovered work, link related PRs and tickets, and read the result back to confirm it.
-- A ticket is done only when every PR it needs has landed on the delivery branch and its acceptance criteria are met.
-- In AM repos, follow the KB's Jira lifecycle policy: `.claude/skills/_shared/jira-task-lifecycle.md`.
+Keep Jira truthful as you work. Use the `epd-skills` Jira skills when they fit: `jira-epic-compliance`, `jira-feature-quality`, `engineer-epic-health-update` and `feature-health-update`. In AM repos, also follow the KB's Jira lifecycle policy (`.claude/skills/_shared/jira-task-lifecycle.md`).
+
+- **Create and link.** Create tickets for discovered work. Link PRs, related tickets and the parent. Assign the sprint only when a ticket has none: find the active sprint at run time rather than hard-coding it, and keep existing sprint history.
+- **Move status honestly.** Read the ticket and its available transitions first. In progress means implementation is underway. In review means a review was genuinely requested, and a draft PR alone doesn't count. Don't churn status back and forth.
+- **Change only what differs.** Compare current and desired values, apply only the real changes, and read Jira back before claiming success. If an update fails, record it as pending and report the blocker. A KB note is not a Jira update.
+- **Close only when complete.** That means every PR the ticket needs has landed on the delivery branch and its acceptance criteria are met. Approval, green CI, a draft PR or one finished slice isn't enough. Never close an epic because one child landed.
+- **Treat unclear cases as reconciliation.** A PR closed without merging, a revert, unclear scope or a missing slice keeps the ticket open, with a note naming the owner and the remaining work.

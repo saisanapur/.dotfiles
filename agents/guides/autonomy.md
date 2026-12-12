@@ -12,12 +12,6 @@ Before starting delegated or background work, write down five things:
 4. **Limits:** what you may do (investigate, edit, push, update tickets) and what needs me.
 5. **Budget:** tool, model and reasoning effort. Default to medium effort, use high for ambiguous or complex work, low for mechanical work, and max only when I ask.
 
-When you hand work to another worker:
-
-- Settle the design first: concrete examples (success, empty, error, flag off), the exact interfaces at each boundary it touches, base and head refs, and the decision log. Keep the prompt short and link the packet.
-- Have it confirm it loaded `~/.agents/AGENTS.md`. If that box has no dotfiles, pass a copy pinned to a revision. It reports contract deviations before implementing.
-- Verify its claims against live code, diffs and CI. A worker's report is not evidence, and neither is a bot score.
-
 Use the loop skills (`~/.agents/skills/loop-*`) for repeatable workflows. For full feature delivery in an AM repo, use the KB `build` pipeline.
 
 ## Checkpoint and decision log
@@ -41,13 +35,25 @@ Split records by audience:
 - **Raw evidence:** screenshots, logs and review receipts. Store them next to the checkpoint, never in the repo.
 - Keep one writer per branch or resource. A replacement worker must read the checkpoint before acting.
 
-## Environments, monitoring and keep-alive
-
-- Give each new ticket a fresh Ona environment. Stacked tickets share code through branches, not a shared box.
-- Clean up a ticket's box only after every PR it needs has landed on `main`, after preserving evidence. Never stop a box another worker is still using.
+## Monitoring
 
 - Use the runtime's own monitor or scheduler, such as Claude `/loop`, `/schedule` or Codex automations. Never claim something is being watched unattended unless you've confirmed it will resume.
 - Check frequently right after a change. Back off to every 30–60 minutes when quiet. Return to frequent checks when something changes.
+
+## Orchestrator only (desktop agents coordinating workers)
+
+Skip this section when you are the worker.
+
+**Handing work to a worker**
+
+- Settle the design first: concrete examples (success, empty, error, flag off), the exact interfaces at each boundary it touches, base and head refs, and the decision log. Keep the prompt short and link the packet.
+- Have it confirm it loaded `~/.agents/AGENTS.md`. If that box has no dotfiles, pass a copy pinned to a revision. It reports contract deviations before implementing.
+- Verify its claims against live code, diffs and CI. A worker's report is not evidence, and neither is a bot score.
+
+**Environments**
+
+- Give each new ticket a fresh Ona environment. Stacked tickets share code through branches, not a shared box.
+- Clean up a ticket's box only after every PR it needs has landed on `main`, after preserving evidence. Never stop a box another worker is still using.
 - Keep-alive for active task boxes: about 3 hours of idle time from Monday to Friday, 08:00–22:00 ET, and about 1 hour otherwise. A stuck worker shouldn't hold the loop: save its checkpoint, fence its writes, start a replacement and confirm it's running.
 
 ## Access without getting blocked

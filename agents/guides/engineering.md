@@ -39,14 +39,9 @@ Craft principles for designing, writing and reviewing code. The aim is simplicit
 
 ## Reviewing (yours or others')
 
-Review along five axes, in this order (adapted from Addy Osmani's `code-review-and-quality` skill):
+Use the `code-review-and-quality` skill (Addy Osmani's agent-skills) for its five areas, finding format and remedies. Two overrides:
 
-1. **Correctness:** matches the spec, and handles edge cases and error paths. Would an equivalent but wrong implementation still pass the tests?
-2. **Security:** authorization, tenant isolation, input validation, and secrets.
-3. **Architecture:** domain and layer boundaries, dependency direction, reuse of canonical helpers. Does the change reduce complexity, or only move it around?
-4. **Readability and simplicity:** names, flow, and interface size. Are there conditionals bolted onto an unrelated flow?
-5. **Performance:** N+1 queries, unbounded fetches, sync work that should be async.
-
-For each problem, propose the fix, not just the problem. For example: replace conditionals with a typed model, move feature logic to the package that owns it, or delete a pass-through wrapper. Classify findings as must-fix, should-fix or nit, and say what is done well. Approve a change that clearly improves code health, even if it isn't how you would have written it.
+- Size changes by decisions and complexity (see the delivery guide), not by its line-count targets.
+- Add the domain-boundary and interface-size checks from this guide.
 
 For complex or high-risk work, get a second opinion from a different model or agent. Claude-written work gets a Codex review, and Codex-written work gets a Claude review. Give the reviewer the requirements and the diff, but not your conclusions. Ask it to confirm the key outcomes were achieved.
