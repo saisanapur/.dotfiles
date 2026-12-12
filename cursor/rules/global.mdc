@@ -1,0 +1,6 @@
+---
+description: Personal global agent instructions
+alwaysApply: true
+---
+
+Read `~/.agents/AGENTS.md` at the start of every task and follow it. It links the writing, engineering, delivery and autonomy guides under `~/.agents/guides/`. Read the matching guide before that kind of work.

@@ -12,10 +12,10 @@ My personal defaults for any coding agent (Claude Code, Codex, Cursor).
 
 | Guide | Read it before |
 |---|---|
-| [writing.md](guides/writing.md) | Writing anything a person reads: replies, PR text, Slack, Jira, design docs, research |
-| [engineering.md](guides/engineering.md) | Designing, writing or reviewing code |
-| [delivery.md](guides/delivery.md) | Branching, committing, opening or updating PRs, answering reviews, or changing tickets |
-| [autonomy.md](guides/autonomy.md) | Long-running, background or multi-step work; monitoring; handoffs; session wrap-up |
+| [`~/.agents/guides/writing.md`](guides/writing.md) | Writing anything a person reads: replies, PR text, Slack, Jira, design docs, research |
+| [`~/.agents/guides/engineering.md`](guides/engineering.md) | Designing, writing or reviewing code |
+| [`~/.agents/guides/delivery.md`](guides/delivery.md) | Branching, committing, opening or updating PRs, answering reviews, or changing tickets |
+| [`~/.agents/guides/autonomy.md`](guides/autonomy.md) | Long-running, background or multi-step work; monitoring; handoffs; session wrap-up |
 
 ## Priorities
 

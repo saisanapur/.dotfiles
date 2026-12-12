@@ -12,7 +12,7 @@ Before starting delegated or background work, write down five things:
 4. **Limits:** what you may do (investigate, edit, push, update tickets) and what needs me.
 5. **Budget:** tool, model and reasoning effort. Default to medium effort, use high for ambiguous or complex work, low for mechanical work, and max only when I ask.
 
-Use the loop skills (`skills/loop-*`) for repeatable workflows. For full feature delivery in an AM repo, use the KB `build` pipeline.
+Use the loop skills (`~/.agents/skills/loop-*`) for repeatable workflows. For full feature delivery in an AM repo, use the KB `build` pipeline.
 
 ## Checkpoint and decision log
 
@@ -56,5 +56,5 @@ Never ask for a token, print one, or copy one into a file. If every route fails,
 
 1. Bring the PR description, ticket status and checkpoint up to date.
 2. Save the key decisions, trade-offs and problems you hit to the KB, in the project's owning files (for example with `/finish-work-session` and `/session-retro`).
-3. Add improvement items to the backlog (`agents/backlog.md`). Rate each one for impact and complexity, and note the friction that prompted it. Include any broken workflow you noticed and any manual step that could become an AI workflow.
+3. Add improvement items to the backlog (`~/.agents/backlog.md`). Rate each one for impact and complexity, and note the friction that prompted it. Include any broken workflow you noticed and any manual step that could become an AI workflow.
 4. Summarize for me using the writing guide: outcome, impact, challenges and the next action.

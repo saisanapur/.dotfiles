@@ -10,7 +10,6 @@
       "Write(/home/vscode/.claude/**)",
       "Edit(/tmp/**)",
       "Write(/tmp/**)",
-      "mcp__mongodb__count",
       "Bash(ls)",
       "Bash(ls *)",
       "Bash(pwd)",

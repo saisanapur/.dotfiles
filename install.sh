@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-DOTFILES_DIR="$HOME/dotfiles"
+DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ALIASES_FILE="$DOTFILES_DIR/shell/obsidian-aliases.sh"
 ALIASES_LINE="[ -f $ALIASES_FILE ] && source $ALIASES_FILE"
 
@@ -55,7 +55,10 @@ link_with_backup "$DOTFILES_DIR/vscode/settings.json" "$HOME/.config/Code/User/s
 # ---- Claude: user-scope settings (global across all workspaces) ----
 link_with_backup "$DOTFILES_DIR/claude/user-settings.json" "$HOME/.claude/settings.json"
 
-# ---- Claude: user-scope CLAUDE.md (global instructions across all workspaces) ----
+# ---- Shared agent instructions: ~/.agents is the stable path every tool reads ----
+link_with_backup "$DOTFILES_DIR/agents" "$HOME/.agents"
+
+# ---- Claude: user-scope CLAUDE.md imports ~/.agents/AGENTS.md ----
 link_with_backup "$DOTFILES_DIR/claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
 
 # ---- Claude: project-scope local settings for the Obsidian workspace ----
@@ -65,7 +68,7 @@ fi
 
 # ---- Codex CLI: user-scope config and instructions ----
 link_with_backup "$DOTFILES_DIR/codex/config.toml" "$HOME/.codex/config.toml"
-link_with_backup "$DOTFILES_DIR/codex/AGENTS.md" "$HOME/.codex/AGENTS.md"
+link_with_backup "$DOTFILES_DIR/agents/AGENTS.md" "$HOME/.codex/AGENTS.md"
 
 # ---- Cursor: user-scope always-on rules ----
 mkdir -p "$HOME/.cursor/rules"
