@@ -249,6 +249,18 @@
           }
         ]
       }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.local/bin/dotfiles-sync --quiet",
+            "timeout": 30,
+            "async": true
+          }
+        ]
+      }
     ]
   },
   "enabledPlugins": {

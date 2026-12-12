@@ -4,6 +4,7 @@ set -euo pipefail
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ALIASES_FILE="$DOTFILES_DIR/shell/obsidian-aliases.sh"
 ALIASES_LINE="[ -f $ALIASES_FILE ] && source $ALIASES_FILE"
+ENV_LINE="export DOTFILES_DIR=\"$DOTFILES_DIR\"; export PATH=\"\$HOME/.local/bin:\$PATH\""
 
 # ---- Shell rc: source the obsidian-aliases file ----
 if [[ "${SHELL:-}" == *"zsh"* ]]; then
@@ -13,6 +14,10 @@ else
 fi
 
 touch "$RC_FILE"
+
+if ! grep -Fq "$ENV_LINE" "$RC_FILE"; then
+  echo "$ENV_LINE" >> "$RC_FILE"
+fi
 
 if ! grep -Fq "$ALIASES_LINE" "$RC_FILE"; then
   echo "$ALIASES_LINE" >> "$RC_FILE"
@@ -61,6 +66,9 @@ fi
 
 # ---- Shared agent instructions: ~/.agents is the stable path every tool reads ----
 link_with_backup "$DOTFILES_DIR/agents" "$HOME/.agents"
+
+# ---- dotfiles-sync on PATH (used by shell startup, hooks and agents) ----
+link_with_backup "$DOTFILES_DIR/bin/dotfiles-sync" "$HOME/.local/bin/dotfiles-sync"
 
 # ---- Claude: user-scope CLAUDE.md imports ~/.agents/AGENTS.md ----
 link_with_backup "$DOTFILES_DIR/claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"

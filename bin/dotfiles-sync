@@ -1,0 +1,86 @@
+#!/usr/bin/env bash
+# Fast-forward the dotfiles and the AM KB so agents start from current instructions.
+# Usage: dotfiles-sync [--force] [--quiet]
+#   --force  ignore the rate limit
+#   --quiet  print nothing (for hooks and shell startup)
+# Pulls only a clean checkout on its default branch; never touches work in progress.
+# Always exits 0 so it can't block a session.
+
+set -uo pipefail
+
+DOTFILES_DIR="${DOTFILES_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+STAMP_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/dotfiles-sync"
+MAX_AGE_MIN="${DOTFILES_SYNC_MAX_AGE_MIN:-60}"
+force=0
+quiet=0
+for arg in "$@"; do
+  case "$arg" in
+    --force) force=1 ;;
+    --quiet) quiet=1 ;;
+  esac
+done
+
+say() { [ "$quiet" = 1 ] || echo "$@"; }
+
+kb_dir() {
+  local candidate
+  for candidate in "${AM_KB_DIR:-}" /workspaces/access-mgmt-knowledge-base "$(dirname "$DOTFILES_DIR")/access-mgmt-knowledge-base"; do
+    [ -n "$candidate" ] && [ -d "$candidate/.git" ] && { echo "$candidate"; return; }
+  done
+}
+
+sync_repo() {
+  local name="$1" dir="$2"
+  local stamp="$STAMP_DIR/$name"
+  [ -d "$dir/.git" ] || [ -f "$dir/.git" ] || { say "$name: not found, skipped"; return 1; }
+
+  if [ "$force" = 0 ] && [ -f "$stamp" ] && [ -n "$(find "$stamp" -mmin "-$MAX_AGE_MIN" 2>/dev/null)" ]; then
+    say "$name: synced within ${MAX_AGE_MIN}m, skipped"
+    return 1
+  fi
+
+  local branch default
+  branch="$(git -C "$dir" symbolic-ref --short HEAD 2>/dev/null || echo detached)"
+  default="$(git -C "$dir" symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null | sed 's#^origin/##')"
+  default="${default:-main}"
+  if [ "$branch" != "$default" ]; then
+    say "$name: on $branch, not $default; skipped"
+    return 1
+  fi
+  if [ -n "$(git -C "$dir" status --porcelain 2>/dev/null)" ]; then
+    say "$name: has local changes; skipped"
+    return 1
+  fi
+
+  local before after
+  before="$(git -C "$dir" rev-parse HEAD)"
+  if ! git -C "$dir" pull --ff-only --quiet 2>/dev/null; then
+    say "$name: pull failed (network or diverged); skipped"
+    return 1
+  fi
+  after="$(git -C "$dir" rev-parse HEAD)"
+  mkdir -p "$STAMP_DIR" && touch "$stamp"
+  if [ "$before" = "$after" ]; then
+    say "$name: up to date at ${after:0:8}"
+    return 1
+  fi
+  say "$name: updated ${before:0:8} -> ${after:0:8}"
+  return 0
+}
+
+if sync_repo dotfiles "$DOTFILES_DIR"; then
+  if git -C "$DOTFILES_DIR" diff --quiet "HEAD@{1}" HEAD -- install.sh 2>/dev/null; then
+    :
+  else
+    bash "$DOTFILES_DIR/install.sh" >/dev/null 2>&1 && say "dotfiles: install.sh changed, re-ran it"
+  fi
+fi
+
+kb="$(kb_dir)"
+if [ -n "$kb" ]; then
+  sync_repo am-kb "$kb" || true
+else
+  say "am-kb: no checkout found, skipped"
+fi
+
+exit 0
