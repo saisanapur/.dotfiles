@@ -92,6 +92,16 @@ for rule_path in "$DOTFILES_DIR"/cursor/rules/*.mdc; do
   link_with_backup "$rule_path" "$HOME/.cursor/rules/$rule_name"
 done
 
+# ---- Personal skills: ~/.agents/skills/* into each tool's skills folder ----
+# Codex also reads ~/.agents/skills directly; Claude and Cursor need per-skill links.
+for skill_path in "$DOTFILES_DIR"/agents/skills/*/; do
+  [ -d "$skill_path" ] || continue
+  skill_name="$(basename "$skill_path")"
+  for tool_dir in "$HOME/.claude/skills" "$HOME/.cursor/skills"; do
+    link_with_backup "${skill_path%/}" "$tool_dir/$skill_name"
+  done
+done
+
 # ---- Access Management KB: clone + per-skill symlinks ----
 # AM KB hosts shared team skills (run-test-plan, new-kb, sprint-prep, etc.) at
 # .claude/skills/. The run-test-plan skill in particular hardcodes the
