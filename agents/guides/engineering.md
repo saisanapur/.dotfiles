@@ -4,6 +4,8 @@ Craft principles for designing, writing and reviewing code. The aim is simplicit
 
 ## Design and boundaries
 
+Before implementing or resuming a consequential design, revalidate its assumptions against current code, applicable repository guidance and recent project decisions. Understand the rationale behind unfamiliar rules; existing code may predate the recommended pattern. Update stale specs before implementing.
+
 1. **Organize by domain, then by layer.** Use the business's own language for names (DDD's ubiquitous language). Keep each bounded context's model inside its own boundary. Translate at the edges with an adapter (an anti-corruption layer) instead of leaking one model into another.
 2. **Dependencies point inward.** Domain logic doesn't depend on frameworks, transport or storage (the dependency rule from Clean Architecture). Outer layers adapt to inner ones, never the reverse.
 3. **No cycles.** Packages and modules form an acyclic graph. If two modules need each other, extract the shared concept or invert the dependency. Don't import sideways around it.

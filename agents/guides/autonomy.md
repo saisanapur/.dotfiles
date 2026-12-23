@@ -30,6 +30,7 @@ Split records by audience:
   Options: each option with its trade-off
   Chosen: <option> — by <me | agent, pending review>
   Evidence: links, file:line
+  Revisit if: <assumption or condition that would change the decision, when relevant>
   ```
 
 - **Raw evidence:** screenshots, logs and review receipts. Store them next to the checkpoint, never in the repo.
@@ -70,6 +71,6 @@ Never ask for a token, print one, or copy one into a file. If every route fails,
 ## Session wrap-up
 
 1. Bring the PR description, ticket status and checkpoint up to date.
-2. Save the key decisions, trade-offs and problems you hit to the KB, in the project's owning files (for example with `/finish-work-session` and `/session-retro`).
+2. Capture the why behind consequential review feedback and changed decisions. Update superseded assumptions in the owning spec or decision record, and save reusable lessons in the relevant KB or guide (for example with `/finish-work-session` and `/session-retro`). Link existing guidance rather than duplicate it.
 3. Add improvement items to the backlog (`~/.agents/backlog.md`). Rate each one for impact and complexity, and note the friction that prompted it. Include any broken workflow you noticed and any manual step that could become an AI workflow.
 4. Summarize for me using the writing guide: outcome, impact, challenges and the next action.
