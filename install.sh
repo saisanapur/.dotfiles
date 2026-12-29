@@ -70,6 +70,16 @@ if [ -d "/workspaces/obsidian" ]; then
   link_with_backup "$DOTFILES_DIR/claude/obsidian-settings.local.json" "/workspaces/obsidian/.claude/settings.local.json"
 fi
 
+# ---- Laptop only: surface sai-wip skills in every Claude session ----
+# On Ona, user-settings.json auto-enables the sai-wip plugin. On a laptop the
+# Claude app owns settings.json, so symlink each skill into ~/.claude/skills.
+if [ "$IS_ONA" = 0 ]; then
+  for skill_path in "$DOTFILES_DIR"/claude-plugins/plugins/sai-wip/skills/*/; do
+    [ -f "$skill_path/SKILL.md" ] || continue
+    link_with_backup "${skill_path%/}" "$HOME/.claude/skills/$(basename "$skill_path")"
+  done
+fi
+
 # ---- Codex CLI: user-scope config and instructions ----
 if [ "$IS_ONA" = 1 ]; then
   link_with_backup "$DOTFILES_DIR/codex/config.toml" "$HOME/.codex/config.toml"

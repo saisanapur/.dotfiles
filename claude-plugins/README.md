@@ -27,6 +27,8 @@ In Claude Code, from any session:
 /plugin install sai-wip@sai-personal
 ```
 
+On Ona, `claude/user-settings.json` enables the plugin automatically. On a laptop, `./install.sh` symlinks each skill under `plugins/sai-wip/skills/` into `~/.claude/skills/` instead, so do not also install the plugin there (the skill would load twice).
+
 Verify it worked with `ls ~/dotfiles/claude-plugins/plugins/sai-wip/skills/` — the skills listed there should be loadable in a new Claude Code session (check the Manage Plugins UI in the VSCode extension, or use `/plugin list` in the CLI).
 
 ## Iteration loop
